@@ -10,7 +10,7 @@
   body.dark { --ink:#eee; --paper:#222; --card:#2d2d2d; --line:#bbb; --muted:#aaa; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-         background:#e9e5df; font-family:'Patrick Hand','Comic Sans MS',cursive; color:var(--ink); gap:10px; padding:10px; }
+         background:#e9e5df; font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif; color:var(--ink); gap:10px; padding:10px; }
   .phone { width:380px; height:740px; background:var(--paper); border:3px solid var(--line); border-radius:32px;
            display:flex; flex-direction:column; overflow:hidden; position:relative; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   header { display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px;
@@ -20,14 +20,18 @@
   .icon-btn { background:none; border:none; font-size:26px; cursor:pointer; color:var(--ink); font-family:inherit; padding:4px 8px; }
   main { flex:1; overflow-y:auto; padding:14px 16px; font-size:var(--fs); }
   .tagline { font-size:calc(var(--fs) + 2px); color:var(--muted); margin:0 0 10px 4px; }
-  .country-row { display:flex; align-items:center; gap:10px; margin:0 0 14px; }
+  .country-row { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
   .country-row label { margin:0; white-space:nowrap; }
   .country-row select { flex:1; cursor:pointer; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
+  .chip { flex:1 1 auto; border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:20px; padding:5px 8px;
+          font-family:inherit; font-size:calc(var(--fs) - 2px); cursor:pointer; white-space:nowrap; text-align:center; }
+  .chip.on { background:var(--accent); color:#fff; border-color:var(--accent); }
   .card { display:flex; align-items:center; gap:14px; background:var(--card); border:2px solid var(--line); border-radius:16px;
           padding:14px; margin-bottom:14px; cursor:pointer; width:100%; text-align:left; font-family:inherit; color:var(--ink); font-size:inherit; transition:transform .1s, background .15s; }
   .card:hover { transform:translateY(-2px); background:#fff3e8; }
   body.dark .card:hover { background:#3a3a3a; }
-  .card .emoji { font-size:48px; width:64px; text-align:center; }
+  .card .emoji { font-size:48px; width:64px; text-align:center; flex:none; }
   .card .name { font-size:calc(var(--fs) + 6px); line-height:1.1; }
   .card .sub { color:var(--muted); font-size:var(--fs); }
   .card .chev { margin-left:auto; font-size:28px; }
@@ -38,19 +42,21 @@
   nav button.active { text-decoration:underline; font-weight:bold; color:var(--accent); }
   .search { width:100%; padding:10px 14px; border:2px solid var(--line); border-radius:14px; font-family:inherit; font-size:var(--fs); margin-bottom:12px; background:var(--card); color:var(--ink); }
   .hero { font-size:110px; text-align:center; background:var(--card); border:2px solid var(--line); border-radius:20px; margin-bottom:10px; }
-  .meta { display:flex; gap:14px; margin:6px 0 10px; font-size:calc(var(--fs) + 1px); flex-wrap:wrap; }
+  .meta { display:flex; gap:8px 14px; margin:6px 0 10px; font-size:calc(var(--fs) + 1px); flex-wrap:wrap; }
   h3 { margin:10px 0 4px; font-size:calc(var(--fs) + 5px); text-decoration:underline; text-decoration-thickness:1px; }
   ul, ol { margin:0 0 6px 4px; padding-left:22px; line-height:1.5; }
-  ol li { cursor:pointer; } ol li.done { text-decoration:line-through; color:var(--muted); }
   .save { width:100%; padding:14px; border:2px solid var(--line); border-radius:16px; background:#ddd; font-family:inherit; font-size:calc(var(--fs) + 4px); cursor:pointer; color:#222; margin-top:8px; }
   .save.saved, .save.primary { background:var(--accent); color:#fff; }
-  .row { display:flex; align-items:center; justify-content:space-between; padding:14px 6px; border-bottom:1px dashed var(--line); }
-  .toggle { width:52px; height:28px; border:2px solid var(--line); border-radius:20px; background:#ccc; position:relative; cursor:pointer; }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:14px 6px; border-bottom:1px dashed var(--line); gap:10px; }
+  .toggle { width:52px; height:28px; border:2px solid var(--line); border-radius:20px; background:#ccc; position:relative; cursor:pointer; flex:none; }
   .toggle::after { content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; border:2px solid var(--line); transition:.2s; }
   .toggle.on { background:var(--accent); } .toggle.on::after { left:26px; }
+  .seg { white-space:nowrap; }
   .seg button { font-family:inherit; font-size:16px; border:2px solid var(--line); background:var(--card); color:var(--ink); padding:4px 10px; cursor:pointer; }
   .seg button.on { background:var(--accent); color:#fff; }
+  .langbar { display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 0; }
   .empty { text-align:center; color:var(--muted); margin-top:40px; }
+  .empty .chip { display:inline-block; margin-top:12px; flex:none; }
   .toast { position:absolute; bottom:90px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:8px 16px; border-radius:20px; font-size:16px; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap; }
   .toast.show { opacity:1; }
   .danger { color:#c0392b; border:2px solid #c0392b; background:none; border-radius:12px; padding:6px 12px; font-family:inherit; font-size:16px; cursor:pointer; }
@@ -79,74 +85,287 @@ const CATS = {
   quick: { name:'Quick Cooking', range:'10 – 30 min', emoji:'⏱️' },
   none:  { name:'No Cooking',    range:'0 – 10 min',  emoji:'🥗' }
 };
+
+// Every country has its own recipe language. To add a country: add one entry here (and, if the language is new, one in LANGS).
 const COUNTRIES = {
-  all:    { name:'All',    flag:'🌍' },
-  sweden: { name:'Sweden', flag:'🇸🇪' },
-  india:  { name:'India',  flag:'🇮🇳' },
-  italy:  { name:'Italy',  flag:'🇮🇹' },
+  all:    { name:'All countries', flag:'🌍' },
+  france: { name:'France', flag:'🇫🇷', lang:'fr' },
+  india:  { name:'India',  flag:'🇮🇳', lang:'hi' },
+  italy:  { name:'Italy',  flag:'🇮🇹', lang:'it' },
+  japan:  { name:'Japan',  flag:'🇯🇵', lang:'ja' },
+  spain:  { name:'Spain',  flag:'🇪🇸', lang:'es' },
+  sweden: { name:'Sweden', flag:'🇸🇪', lang:'sv' },
+};
+// Words used on the recipe screen in each language
+const LANGS = {
+  en: { name:'English',  ing:'Ingredients',  steps:'Steps',        prep:'Prep',           cook:'Cook',     min:'min', serves:n=>`Serves ${n}` },
+  sv: { name:'Svenska',  ing:'Ingredienser', steps:'Gör så här',   prep:'Förberedelse',   cook:'Tillagning', min:'min', serves:n=>`Portioner: ${n}` },
+  hi: { name:'हिन्दी',    ing:'सामग्री',       steps:'विधि',         prep:'तैयारी',          cook:'पकाना',    min:'मिनट', serves:n=>`परोसने योग्य: ${n}` },
+  it: { name:'Italiano', ing:'Ingredienti',  steps:'Procedimento', prep:'Preparazione',   cook:'Cottura',  min:'min', serves:n=>`Porzioni: ${n}` },
+  es: { name:'Español',  ing:'Ingredientes', steps:'Pasos',        prep:'Preparación',    cook:'Cocción',  min:'min', serves:n=>`Raciones: ${n}` },
+  fr: { name:'Français', ing:'Ingrédients',  steps:'Étapes',       prep:'Préparation',    cook:'Cuisson',  min:'min', serves:n=>`Portions : ${n}` },
+  ja: { name:'日本語',    ing:'材料',          steps:'作り方',        prep:'下準備',          cook:'調理',      min:'分',   serves:n=>`${n}人分` },
+};
+// Diet: "Non-veg" = meat, fish or egg. "Veg" shows vegetarian and vegan recipes; "Vegan" only vegan ones.
+const DIETS = {
+  all:    { label:'All',     icon:'' },
+  veg:    { label:'Veg',     icon:'🥦' },
+  nonveg: { label:'Non-veg', icon:'🍗' },
+  vegan:  { label:'Vegan',   icon:'🌱' },
 };
 
-// Built-in recipes, grouped by country, each sorted into a time category
-const R = (id, country, cat, name, emoji, prep, cook, ing, steps) =>
-  ({ id, country, cat, name, emoji, prep, cook, total:prep+cook, ing, steps });
+// RC(id, country, category, diet, emoji, prep, cook, serves, [English name, ingredients, steps], [local name, ingredients, steps])
+const RC = (id, country, cat, diet, emoji, prep, cook, serves, en, lo) => ({
+  id, country, cat, diet, emoji, prep, cook, total:prep+cook, serves,
+  en:{ n:en[0], i:en[1], s:en[2] }, lo: lo ? { n:lo[0], i:lo[1], s:lo[2] } : null });
+
 const BUILTIN = [
-  // ---- Sweden ----
-  R(101,'sweden','long','Kalops (Beef Stew)','🥘',20,120,['Beef chuck','Onions','Allspice & bay leaf','Carrots','Beef stock'],
-    ['Brown the beef in butter.','Add onions, spices and stock.','Simmer slowly for 2 hours.','Serve with boiled potatoes and pickled beets.']),
-  R(102,'sweden','long','Ärtsoppa (Pea Soup)','🍵',15,90,['Dried yellow peas','Onion','Thyme & marjoram','Salted pork (optional)'],
-    ['Soak peas overnight.','Simmer peas with onion and herbs.','Cook until soft, about 90 min.','Serve with mustard.']),
-  R(103,'sweden','long','Kanelbullar (Cinnamon Buns)','🥐',40,80,['Flour','Milk & yeast','Butter','Cinnamon & sugar','Cardamom'],
-    ['Make the yeast dough and let it rise.','Roll out and spread cinnamon butter.','Roll, cut and rise again.','Bake until golden.']),
-  R(104,'sweden','quick','Köttbullar (Meatballs)','🧆',10,20,['Minced meat','Breadcrumbs','Egg','Onion','Cream sauce'],
-    ['Mix meat, breadcrumbs, egg and onion.','Roll into small balls.','Fry until browned.','Serve with cream sauce and lingonberry.']),
-  R(105,'sweden','quick','Pyttipanna (Hash)','🍳',5,20,['Potatoes','Sausage or ham','Onion','Egg','Pickled beets'],
-    ['Dice potatoes, meat and onion.','Fry until crispy.','Top with a fried egg.']),
-  R(106,'sweden','quick','Raggmunk (Potato Pancake)','🥞',10,15,['Grated potatoes','Flour & milk','Egg','Lingonberry jam'],
-    ['Mix potatoes with batter.','Fry thin pancakes in butter.','Serve with lingonberries.']),
-  R(107,'sweden','none','Räksmörgås (Shrimp Sandwich)','🥪',10,0,['Rye bread','Peeled shrimp','Egg (pre-boiled)','Mayonnaise','Dill & lemon'],
-    ['Butter the bread and add lettuce.','Pile on shrimp and egg slices.','Garnish with mayo, dill and lemon.']),
-  R(108,'sweden','none','Knäckebröd with Gravlax','🐟',5,0,['Crispbread','Gravlax (cured salmon)','Mustard-dill sauce','Cream cheese'],
-    ['Spread cream cheese on crispbread.','Add slices of gravlax.','Drizzle mustard-dill sauce.']),
-  R(109,'sweden','none','Filmjölk with Müsli','🥣',3,0,['Filmjölk (sour milk)','Müsli','Berries'],
-    ['Pour filmjölk into a bowl.','Top with müsli and berries.']),
-  // ---- India ----
-  R(201,'india','long','Veg Biryani','🍛',25,65,['Basmati rice','Mixed vegetables','Yogurt','Biryani spices'],
-    ['Marinate vegetables.','Par-boil the rice.','Layer and steam on low heat.']),
-  R(202,'india','long','Dal Makhani','🫘',20,100,['Black lentils','Kidney beans','Butter & cream','Tomato','Garam masala'],
-    ['Soak lentils overnight.','Pressure-cook until soft.','Simmer with tomato, butter and spices.','Finish with cream.']),
-  R(203,'india','long','Chicken Curry','🍗',20,50,['Chicken','Onion & tomato','Ginger-garlic paste','Curry spices'],
-    ['Fry onions until golden.','Add ginger-garlic and spices.','Add chicken and tomato.','Simmer until tender.']),
-  R(204,'india','quick','Veg Fried Rice','🍚',10,10,['Rice','Vegetables','Soy sauce','Spices'],
-    ['Cook the rice.','Add vegetables.','Mix well and serve.']),
-  R(205,'india','quick','Masala Omelette','🍳',5,10,['Eggs','Onion & chilli','Coriander','Turmeric & salt'],
-    ['Whisk eggs with spices.','Add onion, chilli and coriander.','Fry, fold and serve.']),
-  R(206,'india','quick','Poha','🍲',5,15,['Flattened rice','Onion','Peanuts','Mustard seeds & curry leaves'],
-    ['Rinse the poha.','Temper mustard seeds and curry leaves.','Add onion, peanuts and poha.','Finish with lemon.']),
-  R(207,'india','none','Kachumber Salad','🥗',10,0,['Cucumber','Tomato','Onion','Lemon & chaat masala'],
-    ['Chop vegetables finely.','Add lemon juice and chaat masala.','Toss and serve.']),
-  R(208,'india','none','Mango Lassi','🥭',5,0,['Mango pulp','Yogurt','Milk','Cardamom'],
-    ['Blend everything until smooth.','Serve chilled.']),
-  R(209,'india','none','Bhel Puri','🍿',10,0,['Puffed rice','Sev','Onion & tomato','Tamarind chutney'],
-    ['Mix puffed rice with vegetables.','Add chutneys.','Top with sev and serve at once.']),
-  // ---- Italy ----
-  R(301,'italy','long','Baked Lasagna','🧀',30,70,['Lasagna sheets','Tomato sauce','Ricotta','Mozzarella'],
-    ['Make the sauce.','Layer sheets, sauce and cheese.','Bake until golden.']),
-  R(302,'italy','long','Ragù alla Bolognese','🍝',20,150,['Minced beef','Soffritto (onion, carrot, celery)','Tomato','Red wine','Milk'],
-    ['Cook the soffritto.','Brown the meat.','Add wine, tomato and milk.','Simmer gently 2–3 hours.']),
-  R(303,'italy','long','Minestrone','🥣',20,50,['Mixed vegetables','Beans','Small pasta','Tomato','Parmesan'],
-    ['Sauté vegetables.','Add tomato, beans and water.','Simmer, then add pasta.','Serve with Parmesan.']),
-  R(304,'italy','quick','Pasta al Pomodoro','🍝',5,20,['Pasta','Tomato sauce','Garlic','Olive oil','Basil'],
-    ['Boil the pasta.','Heat sauce with garlic.','Combine, add basil and serve.']),
-  R(305,'italy','quick','Panini','🥪',10,5,['Ciabatta','Mozzarella','Tomato','Pesto'],
-    ['Spread pesto on bread.','Add mozzarella and tomato.','Toast in a pan until crispy.']),
-  R(306,'italy','quick','Frittata','🍳',5,15,['Eggs','Spinach','Parmesan','Onion'],
-    ['Sauté onion and spinach.','Pour in beaten eggs and cheese.','Cook until set.']),
-  R(307,'italy','none','Insalata Caprese','🍅',5,0,['Tomatoes','Mozzarella','Basil','Olive oil'],
-    ['Slice tomatoes and mozzarella.','Layer with basil.','Drizzle olive oil, add salt.']),
-  R(308,'italy','none','Panzanella','🥗',10,0,['Day-old bread','Tomatoes','Cucumber','Red onion','Vinegar'],
-    ['Tear bread into pieces.','Mix with chopped vegetables.','Dress with oil and vinegar.']),
-  R(309,'italy','none','Macedonia (Fruit Salad)','🍓',5,0,['Seasonal fruits','Lemon juice','Sugar'],
-    ['Chop the fruit.','Add lemon and a little sugar.','Chill and serve.']),
+  // ───────── Sweden (Svenska) ─────────
+  RC(101,'sweden','long','nonveg','🥘',20,120,4,
+    ["Kalops (Beef Stew)",["800 g Beef chuck, cubed","2 Onions, sliced","1 tbsp Whole allspice","3 Bay leaves","3 Carrots, sliced","500 ml Beef stock"],
+      ["Brown the beef in butter.","Add onions, spices and stock.","Simmer slowly for 2 hours.","Serve with boiled potatoes and pickled beets."]],
+    ["Kalops",["800 g högrev, i bitar","2 lökar, skivade","1 msk hel kryddpeppar","3 lagerblad","3 morötter, skivade","500 ml köttbuljong"],
+      ["Bryn köttet i smör.","Tillsätt lök, kryddor och buljong.","Låt sjuda långsamt i 2 timmar.","Servera med kokt potatis och inlagd rödbeta."]]),
+  RC(102,'sweden','long','vegan','🍵',15,90,4,
+    ["Ärtsoppa (Pea Soup)",["300 g Dried yellow peas","1 Onion, chopped","2 Carrots, diced","1 tsp Dried thyme","1 tsp Dried marjoram","1.5 l Water","2 tbsp Mustard, to serve"],
+      ["Soak the peas overnight.","Simmer peas with onion, carrot and herbs.","Cook until soft, about 90 min.","Serve with mustard."]],
+    ["Ärtsoppa",["300 g torkade gula ärtor","1 lök, hackad","2 morötter, tärnade","1 tsk torkad timjan","1 tsk torkad mejram","1,5 l vatten","2 msk senap att servera med"],
+      ["Lägg ärtorna i blöt över natten.","Sjud ärtorna med lök, morot och örter.","Koka tills de är mjuka, cirka 90 minuter.","Servera med senap."]]),
+  RC(103,'sweden','long','veg','🥐',40,80,12,
+    ["Kanelbullar (Cinnamon Buns)",["500 g Plain flour","300 ml Lukewarm milk","25 g Fresh yeast","150 g Butter, softened","100 g Sugar","1 tsp Ground cardamom","2 tbsp Ground cinnamon"],
+      ["Make the yeast dough and let it rise.","Roll out and spread cinnamon butter.","Roll, cut and rise again.","Bake until golden."]],
+    ["Kanelbullar",["500 g vetemjöl","300 ml ljummen mjölk","25 g färsk jäst","150 g smör, rumsvarmt","100 g socker","1 tsk malen kardemumma","2 msk malen kanel"],
+      ["Gör jästdegen och låt den jäsa.","Kavla ut och bred på kanelsmör.","Rulla, skär och låt jäsa igen.","Grädda tills de är gyllene."]]),
+  RC(104,'sweden','quick','nonveg','🧆',10,20,4,
+    ["Köttbullar (Meatballs)",["500 g Minced meat","3 tbsp Breadcrumbs","100 ml Milk","1 Egg","1 Onion, finely chopped","200 ml Cream, for the sauce","4 tbsp Lingonberry jam"],
+      ["Mix meat, breadcrumbs, egg and onion.","Roll into small balls.","Fry until browned.","Serve with cream sauce and lingonberry."]],
+    ["Köttbullar",["500 g köttfärs","3 msk ströbröd","100 ml mjölk","1 ägg","1 lök, finhackad","200 ml grädde till såsen","4 msk lingonsylt"],
+      ["Blanda köttfärs, ströbröd, ägg och lök.","Rulla till små bollar.","Stek tills de är bruna.","Servera med gräddsås och lingonsylt."]]),
+  RC(105,'sweden','quick','nonveg','🍳',5,20,2,
+    ["Pyttipanna (Hash)",["400 g Potatoes, diced","150 g Sausage or ham, diced","1 Onion, diced","2 Eggs","4 slices Pickled beets"],
+      ["Dice potatoes, meat and onion.","Fry until crispy.","Top with a fried egg."]],
+    ["Pyttipanna",["400 g potatis, tärnad","150 g korv eller skinka, tärnad","1 lök, tärnad","2 ägg","4 skivor inlagd rödbeta"],
+      ["Tärna potatis, kött och lök.","Stek tills det blir knaprigt.","Toppa med ett stekt ägg."]]),
+  RC(106,'sweden','quick','nonveg','🥞',10,15,2,
+    ["Raggmunk (Potato Pancake)",["300 g Potatoes, grated","50 g Flour","100 ml Milk","1 Egg","½ tsp Salt","2 tbsp Butter, for frying","3 tbsp Lingonberry jam"],
+      ["Mix potatoes with batter.","Fry thin pancakes in butter.","Serve with lingonberries."]],
+    ["Raggmunk",["300 g potatis, riven","50 g vetemjöl","100 ml mjölk","1 ägg","½ tsk salt","2 msk smör till stekning","3 msk lingonsylt"],
+      ["Blanda potatisen med smeten.","Stek tunna pannkakor i smör.","Servera med lingon."]]),
+  RC(111,'sweden','quick','vegan','🥔',10,20,4,
+    ["Potato & Leek Soup",["500 g Potatoes, diced","2 Leeks, sliced","750 ml Vegetable stock","2 tbsp Fresh dill, chopped","1 tsp Salt","½ tsp Pepper"],
+      ["Chop the potatoes and leek.","Simmer in stock for 20 minutes.","Blend until smooth and add dill."]],
+    ["Potatis- och purjolöksoppa",["500 g potatis, tärnad","2 purjolökar, skivade","750 ml grönsaksbuljong","2 msk färsk dill, hackad","1 tsk salt","½ tsk peppar"],
+      ["Hacka potatisen och purjolöken.","Sjud i buljong i 20 minuter.","Mixa slätt och tillsätt dill."]]),
+  RC(107,'sweden','none','nonveg','🥪',10,0,2,
+    ["Räksmörgås (Shrimp Sandwich)",["4 slices Rye bread","1 tbsp Butter","4 Lettuce leaves","200 g Peeled shrimp","2 Boiled eggs, sliced","4 tbsp Mayonnaise","A handful of fresh dill","½ Lemon, in wedges"],
+      ["Butter the bread and add lettuce.","Pile on shrimp and egg slices.","Garnish with mayo, dill and lemon."]],
+    ["Räksmörgås",["4 skivor rågbröd","1 msk smör","4 salladsblad","200 g skalade räkor","2 kokta ägg, skivade","4 msk majonnäs","En handfull färsk dill","½ citron, i klyftor"],
+      ["Smöra brödet och lägg på sallad.","Toppa med räkor och äggskivor.","Garnera med majonnäs, dill och citron."]]),
+  RC(108,'sweden','none','nonveg','🐟',5,0,2,
+    ["Crispbread with Gravlax",["4 Crispbreads","100 g Cream cheese","150 g Gravlax, sliced","3 tbsp Mustard-dill sauce"],
+      ["Spread cream cheese on crispbread.","Add slices of gravlax.","Drizzle mustard-dill sauce."]],
+    ["Knäckebröd med gravlax",["4 knäckebröd","100 g färskost","150 g gravlax, skivad","3 msk hovmästarsås"],
+      ["Bred färskost på knäckebrödet.","Lägg på skivor av gravlax.","Ringla över hovmästarsås."]]),
+  RC(109,'sweden','none','veg','🥣',3,0,1,
+    ["Filmjölk with Müsli",["300 ml Filmjölk (soured milk)","4 tbsp Müsli","50 g Berries"],
+      ["Pour filmjölk into a bowl.","Top with müsli and berries."]],
+    ["Filmjölk med müsli",["300 ml filmjölk","4 msk müsli","50 g bär"],
+      ["Häll filmjölk i en skål.","Toppa med müsli och bär."]]),
+  RC(110,'sweden','none','vegan','🥑',5,0,2,
+    ["Crispbread with Avocado",["4 Crispbreads","1 Ripe avocado","1 tbsp Lemon juice","1 pinch Salt and pepper","A handful of cress"],
+      ["Mash the avocado with lemon, salt and pepper.","Spread on the crispbread.","Top with cress."]],
+    ["Knäckebröd med avokado",["4 knäckebröd","1 mogen avokado","1 msk citronsaft","1 nypa salt och peppar","En handfull krasse"],
+      ["Mosa avokadon med citron, salt och peppar.","Bred på knäckebrödet.","Toppa med krasse."]]),
+
+  // ───────── India (हिन्दी) ─────────
+  RC(201,'india','long','veg','🍛',25,65,4,
+    ["Veg Biryani",["300 g Basmati rice","400 g Mixed vegetables (carrot, beans, peas, cauliflower)","150 g Yogurt","2 tbsp Biryani masala","2 tbsp Ghee or oil","1 Onion, sliced","1 tsp Salt"],
+      ["Marinate vegetables.","Par-boil the rice.","Layer and steam on low heat."]],
+    ["वेज बिरयानी",["300 ग्राम बासमती चावल","400 ग्राम मिली-जुली सब्ज़ियाँ (गाजर, बीन्स, मटर, फूलगोभी)","150 ग्राम दही","2 बड़े चम्मच बिरयानी मसाला","2 बड़े चम्मच घी या तेल","1 प्याज़, कटा हुआ","1 छोटा चम्मच नमक"],
+      ["सब्ज़ियों को मैरिनेट करें।","चावल को आधा उबाल लें।","परत लगाएँ और धीमी आँच पर भाप में पकाएँ।"]]),
+  RC(202,'india','long','veg','🫘',20,100,4,
+    ["Dal Makhani",["200 g Whole black lentils (urad)","50 g Kidney beans (rajma)","2 tbsp Butter","100 ml Cream","3 Tomatoes, puréed","1 tsp Garam masala","1 tsp Salt"],
+      ["Soak lentils overnight.","Pressure-cook until soft.","Simmer with tomato, butter and spices.","Finish with cream."]],
+    ["दाल मखनी",["200 ग्राम साबुत उड़द दाल","50 ग्राम राजमा","2 बड़े चम्मच मक्खन","100 मि.ली. क्रीम","3 टमाटर, प्यूरी किए हुए","1 छोटा चम्मच गरम मसाला","1 छोटा चम्मच नमक"],
+      ["दाल को रात भर भिगो दें।","नरम होने तक प्रेशर कुकर में पकाएँ।","टमाटर, मक्खन और मसालों के साथ धीमी आँच पर पकाएँ।","ऊपर से क्रीम डालें।"]]),
+  RC(203,'india','long','nonveg','🍗',20,50,4,
+    ["Chicken Curry",["600 g Chicken, cut into pieces","2 Onions, chopped","2 Tomatoes, chopped","1 tbsp Ginger-garlic paste","2 tbsp Curry masala","3 tbsp Oil","1 tsp Salt"],
+      ["Fry onions until golden.","Add ginger-garlic and spices.","Add chicken and tomato.","Simmer until tender."]],
+    ["चिकन करी",["600 ग्राम चिकन, टुकड़ों में कटा हुआ","2 प्याज़, कटे हुए","2 टमाटर, कटे हुए","1 बड़ा चम्मच अदरक-लहसुन का पेस्ट","2 बड़े चम्मच करी मसाला","3 बड़े चम्मच तेल","1 छोटा चम्मच नमक"],
+      ["प्याज़ को सुनहरा होने तक भूनें।","अदरक-लहसुन का पेस्ट और मसाले डालें।","चिकन और टमाटर डालें।","नरम होने तक पकाएँ।"]]),
+  RC(204,'india','quick','vegan','🍚',10,10,2,
+    ["Veg Fried Rice",["120 g Basmati or long-grain rice (uncooked)","150 g Mixed vegetables, diced","2 tbsp Soy sauce","1 tsp Black pepper","2 tbsp Oil"],
+      ["Cook the rice.","Add vegetables.","Mix well and serve."]],
+    ["वेज फ्राइड राइस",["120 ग्राम चावल (कच्चा)","150 ग्राम मिली-जुली सब्ज़ियाँ, कटी हुई","2 बड़े चम्मच सोया सॉस","1 छोटा चम्मच काली मिर्च","2 बड़े चम्मच तेल"],
+      ["चावल पका लें।","सब्ज़ियाँ डालें।","अच्छी तरह मिलाएँ और परोसें।"]]),
+  RC(205,'india','quick','nonveg','🍳',5,10,1,
+    ["Masala Omelette",["3 Eggs","1 small Onion, finely chopped","1 Green chilli, chopped","2 tbsp Fresh coriander, chopped","¼ tsp Turmeric","½ tsp Salt","1 tbsp Oil"],
+      ["Whisk eggs with spices.","Add onion, chilli and coriander.","Fry, fold and serve."]],
+    ["मसाला ऑमलेट",["3 अंडे","1 छोटा प्याज़, बारीक कटा हुआ","1 हरी मिर्च, कटी हुई","2 बड़े चम्मच ताज़ा धनिया, कटा हुआ","¼ छोटा चम्मच हल्दी","½ छोटा चम्मच नमक","1 बड़ा चम्मच तेल"],
+      ["अंडों को मसालों के साथ फेंट लें।","प्याज़, मिर्च और धनिया डालें।","तलें, मोड़ें और परोसें।"]]),
+  RC(206,'india','quick','vegan','🍲',5,15,2,
+    ["Poha",["200 g Flattened rice (poha)","1 Onion, chopped","3 tbsp Peanuts","1 tsp Mustard seeds","8 Curry leaves","½ tsp Turmeric","1 tbsp Lemon juice","2 tbsp Oil","½ tsp Salt"],
+      ["Rinse the poha.","Temper mustard seeds and curry leaves.","Add onion, peanuts and poha.","Finish with lemon."]],
+    ["पोहा",["200 ग्राम पोहा (चपटे चावल)","1 प्याज़, कटा हुआ","3 बड़े चम्मच मूँगफली","1 छोटा चम्मच राई","8 करी पत्ते","½ छोटा चम्मच हल्दी","1 बड़ा चम्मच नींबू का रस","2 बड़े चम्मच तेल","½ छोटा चम्मच नमक"],
+      ["पोहे को धो लें।","राई और करी पत्ते का तड़का लगाएँ।","प्याज़, मूँगफली और पोहा डालें।","ऊपर से नींबू निचोड़ें।"]]),
+  RC(207,'india','none','vegan','🥗',10,0,2,
+    ["Kachumber Salad",["1 Cucumber, diced","2 Tomatoes, diced","1 Onion, diced","1 tbsp Lemon juice","1 tsp Chaat masala"],
+      ["Chop vegetables finely.","Add lemon juice and chaat masala.","Toss and serve."]],
+    ["कचुम्बर सलाद",["1 खीरा, कटा हुआ","2 टमाटर, कटे हुए","1 प्याज़, कटा हुआ","1 बड़ा चम्मच नींबू का रस","1 छोटा चम्मच चाट मसाला"],
+      ["सब्ज़ियों को बारीक काट लें।","नींबू का रस और चाट मसाला डालें।","मिलाएँ और परोसें।"]]),
+  RC(208,'india','none','veg','🥭',5,0,2,
+    ["Mango Lassi",["200 g Mango pulp","250 g Yogurt","100 ml Milk","¼ tsp Ground cardamom","1 tbsp Sugar (optional)"],
+      ["Blend everything until smooth.","Serve chilled."]],
+    ["मैंगो लस्सी",["200 ग्राम आम का गूदा","250 ग्राम दही","100 मि.ली. दूध","¼ छोटा चम्मच इलायची पाउडर","1 बड़ा चम्मच चीनी (वैकल्पिक)"],
+      ["सब कुछ चिकना होने तक ब्लेंड करें।","ठंडा परोसें।"]]),
+  RC(209,'india','none','vegan','🍿',10,0,2,
+    ["Bhel Puri",["100 g Puffed rice (murmura)","50 g Sev","1 Onion, finely chopped","1 Tomato, finely chopped","3 tbsp Tamarind chutney","2 tbsp Green chutney"],
+      ["Mix puffed rice with vegetables.","Add chutneys.","Top with sev and serve at once."]],
+    ["भेल पूरी",["100 ग्राम मुरमुरे","50 ग्राम सेव","1 प्याज़, बारीक कटा हुआ","1 टमाटर, बारीक कटा हुआ","3 बड़े चम्मच इमली की चटनी","2 बड़े चम्मच हरी चटनी"],
+      ["मुरमुरों को सब्ज़ियों के साथ मिलाएँ।","चटनियाँ डालें।","ऊपर से सेव डालें और तुरंत परोसें।"]]),
+
+  // ───────── Italy (Italiano) ─────────
+  RC(301,'italy','long','veg','🧀',30,70,4,
+    ["Baked Lasagna",["250 g Lasagna sheets","600 g Tomato sauce","250 g Ricotta","250 g Mozzarella, sliced"],
+      ["Make the sauce.","Layer sheets, sauce and cheese.","Bake until golden."]],
+    ["Lasagne al forno",["250 g di sfoglie di lasagna","600 g di salsa di pomodoro","250 g di ricotta","250 g di mozzarella a fette"],
+      ["Prepara il sugo.","Alterna sfoglie, sugo e formaggi.","Cuoci in forno fino a doratura."]]),
+  RC(302,'italy','long','nonveg','🍝',20,150,4,
+    ["Ragù alla Bolognese",["500 g Minced beef","1 Onion, 1 carrot and 1 celery stick (soffritto), finely chopped","400 g Crushed tomatoes","150 ml Red wine","100 ml Milk","2 tbsp Olive oil"],
+      ["Cook the soffritto.","Brown the meat.","Add wine, tomato and milk.","Simmer gently 2–3 hours."]],
+    ["Ragù alla bolognese",["500 g di carne macinata di manzo","1 cipolla, 1 carota e 1 gambo di sedano (soffritto), tritati finemente","400 g di pomodori pelati","150 ml di vino rosso","100 ml di latte","2 cucchiai di olio d'oliva"],
+      ["Prepara il soffritto.","Rosola la carne.","Aggiungi vino, pomodoro e latte.","Fai sobbollire dolcemente per 2–3 ore."]]),
+  RC(303,'italy','long','vegan','🥣',20,50,4,
+    ["Minestrone",["400 g Mixed vegetables (carrot, celery, courgette, potato), diced","200 g Cooked cannellini beans","100 g Small pasta","400 g Chopped tomatoes","1 l Water or vegetable stock","3 tbsp Olive oil"],
+      ["Sauté vegetables.","Add tomato, beans and water.","Simmer, then add pasta.","Serve with a drizzle of olive oil."]],
+    ["Minestrone",["400 g di verdure miste (carota, sedano, zucchina, patata), a dadini","200 g di fagioli cannellini cotti","100 g di pasta piccola","400 g di pomodori a pezzi","1 l di acqua o brodo vegetale","3 cucchiai di olio d'oliva"],
+      ["Soffriggi le verdure.","Aggiungi pomodoro, fagioli e acqua.","Fai sobbollire, poi aggiungi la pasta.","Servi con un filo d'olio d'oliva."]]),
+  RC(304,'italy','quick','vegan','🍝',5,20,2,
+    ["Pasta al Pomodoro",["200 g Pasta","400 g Tomato sauce","2 cloves Garlic","2 tbsp Olive oil","6 Basil leaves"],
+      ["Boil the pasta.","Heat sauce with garlic.","Combine, add basil and serve."]],
+    ["Pasta al pomodoro",["200 g di pasta","400 g di salsa di pomodoro","2 spicchi d'aglio","2 cucchiai di olio d'oliva","6 foglie di basilico"],
+      ["Lessa la pasta.","Scalda il sugo con l'aglio.","Unisci, aggiungi il basilico e servi."]]),
+  RC(305,'italy','quick','veg','🥪',10,5,2,
+    ["Panini",["2 Ciabatta rolls","150 g Mozzarella, sliced","2 Tomatoes, sliced","2 tbsp Pesto"],
+      ["Spread pesto on bread.","Add mozzarella and tomato.","Toast in a pan until crispy."]],
+    ["Panino caldo",["2 panini di ciabatta","150 g di mozzarella a fette","2 pomodori a fette","2 cucchiai di pesto"],
+      ["Spalma il pesto sul pane.","Aggiungi mozzarella e pomodoro.","Tosta in padella fino a renderlo croccante."]]),
+  RC(306,'italy','quick','nonveg','🍳',5,15,2,
+    ["Frittata",["4 Eggs","100 g Fresh spinach","30 g Parmesan, grated","½ Onion, chopped","1 tbsp Olive oil"],
+      ["Sauté onion and spinach.","Pour in beaten eggs and cheese.","Cook until set."]],
+    ["Frittata",["4 uova","100 g di spinaci freschi","30 g di parmigiano grattugiato","½ cipolla, tritata","1 cucchiaio di olio d'oliva"],
+      ["Soffriggi cipolla e spinaci.","Versa le uova sbattute e il formaggio.","Cuoci finché non si rapprende."]]),
+  RC(307,'italy','none','veg','🍅',5,0,2,
+    ["Insalata Caprese",["3 Tomatoes","200 g Mozzarella","10 Basil leaves","2 tbsp Olive oil","1 pinch Salt"],
+      ["Slice tomatoes and mozzarella.","Layer with basil.","Drizzle olive oil, add salt."]],
+    ["Insalata caprese",["3 pomodori","200 g di mozzarella","10 foglie di basilico","2 cucchiai di olio d'oliva","1 pizzico di sale"],
+      ["Affetta pomodori e mozzarella.","Disponi a strati con il basilico.","Condisci con olio e sale."]]),
+  RC(308,'italy','none','vegan','🥗',10,0,2,
+    ["Panzanella",["200 g Day-old bread","3 Tomatoes, chopped","½ Cucumber, chopped","½ Red onion, sliced","2 tbsp Red wine vinegar","3 tbsp Olive oil"],
+      ["Tear bread into pieces.","Mix with chopped vegetables.","Dress with oil and vinegar."]],
+    ["Panzanella",["200 g di pane raffermo","3 pomodori a pezzi","½ cetriolo a pezzi","½ cipolla rossa a fette","2 cucchiai di aceto di vino rosso","3 cucchiai di olio d'oliva"],
+      ["Spezzetta il pane.","Mescola con le verdure tagliate.","Condisci con olio e aceto."]]),
+  RC(309,'italy','none','vegan','🍓',5,0,2,
+    ["Macedonia (Fruit Salad)",["400 g Seasonal fruits, chopped","2 tbsp Lemon juice","1 tbsp Sugar"],
+      ["Chop the fruit.","Add lemon and a little sugar.","Chill and serve."]],
+    ["Macedonia",["400 g di frutta di stagione a pezzi","2 cucchiai di succo di limone","1 cucchiaio di zucchero"],
+      ["Taglia la frutta.","Aggiungi limone e un po' di zucchero.","Raffredda e servi."]]),
+
+  // ───────── Spain (Español) ─────────
+  RC(401,'spain','long','nonveg','🥘',30,50,4,
+    ["Seafood Paella",["300 g Paella rice","400 g Mixed seafood","1 pinch Saffron","2 Tomatoes, grated","150 g Green beans","900 ml Fish stock","4 tbsp Olive oil"],
+      ["Fry the tomato and green beans.","Add rice, saffron and stock.","Arrange the seafood on top.","Cook until the rice is done, then rest for 5 minutes."]],
+    ["Paella de mariscos",["300 g de arroz para paella","400 g de mariscos variados","1 pizca de azafrán","2 tomates rallados","150 g de judías verdes","900 ml de caldo de pescado","4 cucharadas de aceite de oliva"],
+      ["Sofríe el tomate y las judías verdes.","Añade el arroz, el azafrán y el caldo.","Coloca los mariscos por encima.","Cocina hasta que el arroz esté listo y deja reposar 5 minutos."]]),
+  RC(402,'spain','long','vegan','🍲',15,60,4,
+    ["Stewed Lentils",["300 g Brown lentils","2 Carrots, diced","1 Onion, chopped","3 cloves Garlic","2 tsp Paprika","1 l Water","2 tbsp Olive oil"],
+      ["Sauté onion, carrot and garlic.","Add lentils, paprika and water.","Simmer for about 1 hour until tender."]],
+    ["Lentejas estofadas",["300 g de lentejas pardinas","2 zanahorias en dados","1 cebolla picada","3 dientes de ajo","2 cucharaditas de pimentón","1 l de agua","2 cucharadas de aceite de oliva"],
+      ["Sofríe la cebolla, la zanahoria y el ajo.","Añade las lentejas, el pimentón y agua.","Cuece a fuego lento durante 1 hora hasta que estén tiernas."]]),
+  RC(403,'spain','quick','vegan','🥔',10,20,2,
+    ["Patatas Bravas",["500 g Potatoes","150 ml Olive oil, for frying","200 g Tomato sauce","1 tsp Smoked paprika","½ tsp Chilli flakes"],
+      ["Cut potatoes into chunks and fry until golden.","Make a spicy tomato sauce.","Pour the sauce over the potatoes."]],
+    ["Patatas bravas",["500 g de patatas","150 ml de aceite de oliva para freír","200 g de salsa de tomate","1 cucharadita de pimentón ahumado","½ cucharadita de guindilla en copos"],
+      ["Corta las patatas en trozos y fríelas hasta que estén doradas.","Prepara una salsa de tomate picante.","Vierte la salsa sobre las patatas."]]),
+  RC(404,'spain','quick','nonveg','🍤',5,10,2,
+    ["Garlic Prawns",["250 g Prawns, peeled","4 cloves Garlic, sliced","100 ml Olive oil","1 Dried chilli","2 tbsp Parsley, chopped","4 slices Bread"],
+      ["Heat the oil with garlic and chilli.","Add the prawns and cook until pink.","Sprinkle with parsley and serve with bread."]],
+    ["Gambas al ajillo",["250 g de gambas peladas","4 dientes de ajo laminados","100 ml de aceite de oliva","1 guindilla seca","2 cucharadas de perejil picado","4 rebanadas de pan"],
+      ["Calienta el aceite con el ajo y la guindilla.","Añade las gambas y cocínalas hasta que estén rosadas.","Espolvorea con perejil y sirve con pan."]]),
+  RC(405,'spain','none','vegan','🍅',10,0,4,
+    ["Gazpacho",["1 kg Ripe tomatoes","1 Cucumber","1 Green pepper","1 clove Garlic","5 tbsp Olive oil","2 tbsp Sherry vinegar","1 tsp Salt"],
+      ["Roughly chop the vegetables.","Blend with oil and vinegar until smooth.","Chill and serve cold."]],
+    ["Gazpacho",["1 kg de tomates maduros","1 pepino","1 pimiento verde","1 diente de ajo","5 cucharadas de aceite de oliva","2 cucharadas de vinagre de Jerez","1 cucharadita de sal"],
+      ["Trocea las verduras.","Tritura con el aceite y el vinagre hasta que quede suave.","Enfría y sirve frío."]]),
+  RC(406,'spain','none','veg','🧀',5,0,2,
+    ["Cheese with Quince",["150 g Manchego cheese","100 g Quince paste","4 slices Bread"],
+      ["Slice the cheese and the quince paste.","Arrange on a plate.","Serve with bread."]],
+    ["Queso con membrillo",["150 g de queso manchego","100 g de dulce de membrillo","4 rebanadas de pan"],
+      ["Corta el queso y el dulce de membrillo.","Colócalos en un plato.","Sirve con pan."]]),
+
+  // ───────── France (Français) ─────────
+  RC(501,'france','long','nonveg','🍗',30,90,4,
+    ["Coq au Vin",["1 kg Chicken pieces","150 g Bacon pieces","250 g Mushrooms, halved","12 Pearl onions","500 ml Red wine","2 tbsp Butter"],
+      ["Brown the chicken and bacon.","Add the onions, mushrooms and wine.","Simmer gently for 1.5 hours."]],
+    ["Coq au vin",["1 kg de morceaux de poulet","150 g de lardons","250 g de champignons, coupés en deux","12 oignons grelots","500 ml de vin rouge","2 cuillères à soupe de beurre"],
+      ["Fais dorer le poulet et les lardons.","Ajoute les oignons, les champignons et le vin.","Laisse mijoter doucement pendant 1 h 30."]]),
+  RC(502,'france','long','vegan','🍆',20,50,4,
+    ["Ratatouille",["1 Aubergine, diced","2 Courgettes, diced","2 Peppers, diced","4 Tomatoes, chopped","4 tbsp Olive oil","2 tsp Herbes de Provence"],
+      ["Chop all vegetables.","Sauté them in olive oil.","Add tomatoes and herbs.","Simmer until soft, about 50 minutes."]],
+    ["Ratatouille",["1 aubergine en dés","2 courgettes en dés","2 poivrons en dés","4 tomates en morceaux","4 cuillères à soupe d'huile d'olive","2 cuillères à café d'herbes de Provence"],
+      ["Coupe tous les légumes.","Fais-les revenir dans l'huile d'olive.","Ajoute les tomates et les herbes.","Laisse mijoter jusqu'à ce que tout soit tendre, environ 50 minutes."]]),
+  RC(503,'france','quick','nonveg','🍳',5,10,1,
+    ["Herb Omelette",["3 Eggs","1 tbsp Butter","1 tbsp Chives, chopped","1 tbsp Parsley, chopped","1 pinch Salt"],
+      ["Beat the eggs with the herbs.","Melt butter in a pan.","Cook gently and fold."]],
+    ["Omelette aux herbes",["3 œufs","1 cuillère à soupe de beurre","1 cuillère à soupe de ciboulette ciselée","1 cuillère à soupe de persil haché","1 pincée de sel"],
+      ["Bats les œufs avec les herbes.","Fais fondre le beurre dans une poêle.","Cuis doucement et replie."]]),
+  RC(504,'france','quick','veg','🥖',5,10,2,
+    ["Goat Cheese Tartine",["4 slices Baguette","100 g Goat cheese","2 tsp Honey","1 tsp Fresh thyme"],
+      ["Slice and toast the baguette.","Top with goat cheese.","Grill briefly, then drizzle with honey and thyme."]],
+    ["Tartine au chèvre",["4 tranches de baguette","100 g de fromage de chèvre","2 cuillères à café de miel","1 cuillère à café de thym frais"],
+      ["Coupe et grille la baguette.","Garnis de fromage de chèvre.","Passe sous le gril quelques instants, puis nappe de miel et de thym."]]),
+  RC(505,'france','none','nonveg','🥗',10,0,2,
+    ["Niçoise Salad",["1 can (160 g) Tuna","2 Boiled eggs, quartered","100 g Cooked green beans","3 Tomatoes, quartered","50 g Olives","3 tbsp Olive oil","1 tbsp Lemon juice"],
+      ["Arrange the vegetables on a plate.","Add tuna, eggs and olives.","Dress with olive oil and lemon."]],
+    ["Salade niçoise",["1 boîte (160 g) de thon","2 œufs durs coupés en quartiers","100 g de haricots verts cuits","3 tomates coupées en quartiers","50 g d'olives","3 cuillères à soupe d'huile d'olive","1 cuillère à soupe de jus de citron"],
+      ["Dispose les légumes dans une assiette.","Ajoute le thon, les œufs et les olives.","Assaisonne avec de l'huile d'olive et du citron."]]),
+  RC(506,'france','none','vegan','🍅',10,0,2,
+    ["Tomato Salad",["4 Ripe tomatoes","1 Shallot, thinly sliced","3 tbsp Mustard vinaigrette","6 Basil leaves"],
+      ["Slice the tomatoes.","Add thin shallot slices and basil.","Dress with vinaigrette."]],
+    ["Salade de tomates",["4 tomates mûres","1 échalote émincée","3 cuillères à soupe de vinaigrette à la moutarde","6 feuilles de basilic"],
+      ["Coupe les tomates en tranches.","Ajoute des fines tranches d'échalote et du basilic.","Assaisonne avec la vinaigrette."]]),
+
+  // ───────── Japan (日本語) ─────────
+  RC(601,'japan','long','nonveg','🍢',15,75,4,
+    ["Oden",["½ Daikon radish (about 400 g)","200 g Fish cakes","4 Boiled eggs","1 block Konnyaku (200 g)","1.2 l Dashi broth","2 tbsp Soy sauce"],
+      ["Peel and cut the daikon.","Simmer daikon in dashi for 30 minutes.","Add the fish cakes, eggs and konnyaku.","Simmer gently for another 45 minutes."]],
+    ["おでん",["大根 ½本（約400g）","練り物（さつま揚げなど）200g","ゆで卵 4個","こんにゃく 1枚（200g）","だし汁 1.2リットル","しょうゆ 大さじ2"],
+      ["大根の皮をむいて切ります。","だし汁で大根を30分煮ます。","練り物、卵、こんにゃくを加えます。","さらに45分ほど弱火で煮ます。"]]),
+  RC(602,'japan','long','vegan','🥕',15,60,4,
+    ["Simmered Vegetables (Nimono)",["300 g Daikon","1 Carrot","150 g Lotus root","4 Shiitake mushrooms","600 ml Kombu dashi","3 tbsp Soy sauce","2 tbsp Mirin"],
+      ["Cut the vegetables into bite-size pieces.","Bring kombu dashi, soy sauce and mirin to a simmer.","Add the vegetables and cook for about 60 minutes until tender."]],
+    ["野菜の煮物",["大根 300g","にんじん 1本","れんこん 150g","しいたけ 4個","昆布だし 600ml","しょうゆ 大さじ3","みりん 大さじ2"],
+      ["野菜を食べやすい大きさに切ります。","昆布だし、しょうゆ、みりんを煮立てます。","野菜を加え、柔らかくなるまで約60分煮ます。"]]),
+  RC(603,'japan','quick','nonveg','🍚',10,15,2,
+    ["Oyakodon (Chicken & Egg Bowl)",["200 g Chicken thigh, sliced","4 Eggs, beaten","1 Onion, sliced","2 bowls Cooked rice (about 300 g)","100 ml Dashi","2 tbsp Soy sauce","2 tbsp Mirin"],
+      ["Simmer chicken and onion in the sauce.","Pour in beaten eggs and cover.","Serve over hot rice."]],
+    ["親子丼",["鶏もも肉 200g","卵 4個","玉ねぎ 1個","ごはん どんぶり2杯分（約300g）","だし汁 100ml","しょうゆ 大さじ2","みりん 大さじ2"],
+      ["鶏肉と玉ねぎをたれで煮ます。","溶き卵を回し入れ、ふたをします。","熱いごはんの上にのせます。"]]),
+  RC(604,'japan','quick','vegan','🍜',10,15,2,
+    ["Vegetable Yakisoba",["2 portions Yakisoba noodles (about 300 g)","150 g Cabbage, sliced","1 Carrot, sliced","1 Onion, sliced","2 tbsp Oil","50 ml Water","3 tbsp Vegan-friendly yakisoba sauce"],
+      ["Stir-fry the vegetables.","Add the noodles and a splash of water.","Season with the sauce and serve."]],
+    ["野菜焼きそば",["焼きそば麺 2人分（約300g）","キャベツ 150g","にんじん 1本","玉ねぎ 1個","油 大さじ2","水 50ml","焼きそばソース 大さじ3（動物性原料不使用のもの）"],
+      ["野菜を炒めます。","麺と少量の水を加えます。","ソースで味を調えて、できあがりです。"]]),
+  RC(605,'japan','none','vegan','🍙',10,0,2,
+    ["Onigiri (Rice Ball)",["300 g Cooked short-grain rice","2 Umeboshi (pickled plums)","1 Nori sheet, cut into strips","1 pinch Salt"],
+      ["Wet your hands and add a little salt.","Press rice around the umeboshi into a triangle.","Wrap with nori."]],
+    ["おにぎり",["ごはん 300g（短粒米）","梅干し 2個","のり 1枚（細長く切る）","塩 ひとつまみ"],
+      ["手を水でぬらして、塩をつけます。","梅干しを中に入れて、三角ににぎります。","のりを巻きます。"]]),
+  RC(606,'japan','none','vegan','🥢',5,0,2,
+    ["Hiyayakko (Cold Tofu)",["300 g Silken tofu","2 Spring onions, sliced","1 tbsp Grated ginger","2 tbsp Soy sauce"],
+      ["Drain the tofu and place it on a plate.","Top with spring onion and ginger.","Pour over a little soy sauce."]],
+    ["冷奴",["絹ごし豆腐 300g","ねぎ 2本","おろししょうが 大さじ1","しょうゆ 大さじ2"],
+      ["豆腐の水を切って、器に盛ります。","ねぎとしょうがをのせます。","しょうゆを少しかけます。"]]),
 ];
 
 // Sort a time into a category (used for user recipes): ≤10 min & no cooking → No Cooking, ≤30 → Quick, else Long
@@ -155,57 +374,75 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 // ---- state (persisted in browser) ----
 const store = JSON.parse(localStorage.getItem('t2c') || '{}');
+// Older saved recipes used a flat shape; convert them
+const migrate = r => r.en ? r : { ...r, diet:r.diet || 'veg', lo:null, en:{ n:r.name, i:r.ing, s:r.steps } };
 const state = {
   favs: store.favs || [],
   dark: store.dark || false,
   size: store.size || 18,
-  country: store.country || 'all',
-  mine: store.mine || [],                // user-added recipes (Catalogue)
+  country: COUNTRIES[store.country] ? store.country : 'all',
+  diet: DIETS[store.diet] ? store.diet : 'all',
+  lang: store.lang === 'en' ? 'en' : 'local',       // recipe language: 'local' (country's own language) or 'en'
+  mine: (store.mine || []).map(migrate),            // user-added recipes (Catalogue)
   tab: 'home', stack: [{ view:'home' }], query:'', searchOpen:false,
 };
 const persist = () => localStorage.setItem('t2c', JSON.stringify({
-  favs:state.favs, dark:state.dark, size:state.size, country:state.country, mine:state.mine }));
+  favs:state.favs, dark:state.dark, size:state.size, country:state.country, diet:state.diet, lang:state.lang, mine:state.mine }));
 const $ = id => document.getElementById(id);
 const cur = () => state.stack[state.stack.length-1];
 const allRecipes = () => [...BUILTIN, ...state.mine];
 const byId = id => allRecipes().find(r => r.id === id);
 const isFav = id => state.favs.includes(id);
 const inCountry = r => state.country === 'all' || r.country === state.country;
+const dietOK = r => state.diet === 'all' || (state.diet === 'veg' ? r.diet !== 'nonveg' : r.diet === state.diet);
+const matches = r => inCountry(r) && dietOK(r);
+// The text and words to show for a recipe, in the chosen language
+const text = r => (state.lang === 'local' && r.lo) ? r.lo : r.en;
+const words = r => (state.lang === 'local' && r.lo) ? LANGS[COUNTRIES[r.country].lang] : LANGS.en;
 
 function go(view, extra={}) { state.stack.push({ view, ...extra }); state.searchOpen=false; state.query=''; render(); }
 function back() { if (state.stack.length>1) state.stack.pop(); state.searchOpen=false; state.query=''; render(); }
 function tab(t) { state.tab=t; state.stack=[{ view:t }]; state.searchOpen=false; state.query=''; render(); }
 function toast(msg) { const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),1500); }
 function setCountry(c) { state.country=c; persist(); render(); }
+function setDiet(d) { state.diet=d; persist(); render(); }
+function setLang(l) { state.lang=l; persist(); render(); }
+function clearFilters() { state.country='all'; state.diet='all'; persist(); render(); }
 function toggleFav(id) {
-  if (isFav(id)) { state.favs = state.favs.filter(x=>x!==id); toast('Removed from Favorites'); }
-  else { state.favs.push(id); toast('Saved to Favorites ❤'); }
+  if (isFav(id)) { state.favs = state.favs.filter(x=>x!==id); toast('Removed from Favourites'); }
+  else { state.favs.push(id); toast('Saved to Favourites ❤'); }
   persist(); render();
 }
 
-const recipeCard = r => `
+const recipeCard = r => {
+  const v = text(r);
+  const alt = (v !== r.en && v.n !== r.en.n) ? esc(r.en.n) + ' · ' : '';   // show the English name under a local name
+  return `
   <button class="card" onclick="go('recipe',{id:${r.id}})">
     <div class="emoji">${esc(r.emoji)}</div>
-    <div><div class="name">${esc(r.name)}</div>
-      <div class="sub">🕒 ${r.total} min · ${COUNTRIES[r.country]?.flag || ''}${r.mine?'<span class="badge">My recipe</span>':''}</div></div>
+    <div><div class="name">${esc(v.n)}</div>
+      <div class="sub">${alt}🕒 ${r.total} min · ${COUNTRIES[r.country]?.flag || ''} ${DIETS[r.diet].icon}${r.mine?'<span class="badge">My recipe</span>':''}</div></div>
     <div class="chev">›</div>
   </button>`;
+};
 
-// Country dropdown (scales to any number of countries)
-const countryChips = () => `<div class="country-row">
+// Country dropdown + diet buttons (shared by Home and the recipe lists)
+const filters = () => `<div class="country-row">
   <label for="country">📍 Country:</label>
   <select id="country" onchange="setCountry(this.value)">
-    ${Object.entries(COUNTRIES).map(([k,c])=>`<option value="${k}" ${state.country===k?'selected':''}>${c.flag} ${c.name}${k==='all'?' countries':''}</option>`).join('')}
-  </select></div>`;
+    ${Object.entries(COUNTRIES).map(([k,c])=>`<option value="${k}" ${state.country===k?'selected':''}>${c.flag} ${c.name}${c.lang?' · '+LANGS[c.lang].name:''}</option>`).join('')}
+  </select></div>
+  <div class="chips" role="group" aria-label="Diet">
+    ${Object.entries(DIETS).map(([k,d])=>`<button class="chip ${state.diet===k?'on':''}" aria-pressed="${state.diet===k}" onclick="setDiet('${k}')">${d.icon?d.icon+' ':''}${d.label}</button>`).join('')}
+  </div>`;
 
 const views = {
   home() {
-    return `<header class="home"><span class="title">👨‍🍳 Time2Cook</span>
-      <button class="icon-btn" onclick="tab('favs')" aria-label="Favorites">${state.favs.length?'❤️':'🤍'}</button></header>
+    return `<header class="home"><span class="title">👨‍🍳 Time2Cook</span></header>
       <main><p class="tagline">Recipes that fit your time!</p>
-      ${countryChips()}
+      ${filters()}
       ${Object.entries(CATS).map(([k,c])=>{
-        const n = allRecipes().filter(r=>r.cat===k && inCountry(r)).length;
+        const n = allRecipes().filter(r=>r.cat===k && matches(r)).length;
         return `<button class="card" onclick="go('list',{cat:'${k}'})">
           <div class="emoji">${c.emoji}</div>
           <div><div class="name">${c.name}</div><div class="sub">(${c.range}) · ${n} recipe${n===1?'':'s'}</div></div>
@@ -215,45 +452,54 @@ const views = {
   list() {
     const c = CATS[cur().cat], co = COUNTRIES[state.country];
     const q = state.query.trim().toLowerCase();
-    const items = allRecipes().filter(r=>r.cat===cur().cat && inCountry(r) && r.name.toLowerCase().includes(q))
+    const items = allRecipes().filter(r=>r.cat===cur().cat && matches(r) &&
+                    [r.en.n, r.lo && r.lo.n].some(n => n && n.toLowerCase().includes(q)))
                               .sort((a,b)=>a.total-b.total);
+    const empty = `<div class="empty">No ${c.name.toLowerCase()} recipes match these filters yet.<br>Try another diet or country, or add one in 📖 Catalogue.<br>
+      <button class="chip" onclick="clearFilters()">Clear filters</button></div>`;
     return `<header><button class="icon-btn" onclick="back()" aria-label="Back">←</button>
       <span class="title">${c.name}</span>
       <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">🔍</button></header>
-      <main>${countryChips()}
-      ${state.searchOpen?`<input class="search" id="q" placeholder="Search ${co.name==='All'?'all':co.name} recipes…" value="${esc(state.query)}" oninput="onSearch(this.value)">`:''}
-      ${items.length ? items.map(recipeCard).join('') : `<div class="empty">No ${c.name.toLowerCase()} recipes for ${co.flag} ${co.name} yet.<br>Add one in 📖 Catalogue!</div>`}</main>`;
+      <main>${filters()}
+      ${state.searchOpen?`<input class="search" id="q" placeholder="Search ${state.country==='all'?'all':co.name} recipes…" value="${esc(state.query)}" oninput="onSearch(this.value)">`:''}
+      ${items.length ? items.map(recipeCard).join('') : empty}</main>`;
   },
   recipe() {
     const r = byId(cur().id);
     if (!r) { back(); return ''; }
-    const done = cur().done || (cur().done = []);
-    const co = COUNTRIES[r.country];
+    const co = COUNTRIES[r.country], v = text(r), w = words(r);
+    const showEn = v !== r.en && v.n !== r.en.n;
+    const dt = DIETS[r.diet];
+    const langbar = r.lo ? `<div class="langbar"><span>🌐</span><span class="seg">
+        <button class="${state.lang==='local'?'on':''}" onclick="setLang('local')">${LANGS[co.lang].name}</button><button class="${state.lang==='en'?'on':''}" onclick="setLang('en')">English</button>
+      </span></div>` : '';
     return `<header><button class="icon-btn" onclick="back()" aria-label="Back">←</button><span class="title"></span>
-      <button class="icon-btn" onclick="toggleFav(${r.id})" aria-label="Favorite">${isFav(r.id)?'❤️':'🤍'}</button></header>
+      <span style="width:40px"></span></header>
       <main>
-        <div style="text-align:center;font-size:calc(var(--fs) + 10px)">${esc(r.name)}</div>
-        <div style="text-align:center;color:var(--muted)">${co.flag} ${co.name} · ${CATS[r.cat].name}${r.mine?' <span class="badge">My recipe</span>':''}</div>
+        <div style="text-align:center;font-size:calc(var(--fs) + 10px)">${esc(v.n)}</div>
+        ${showEn ? `<div style="text-align:center;color:var(--muted)">${esc(r.en.n)}</div>` : ''}
+        <div style="text-align:center;color:var(--muted)">${co.flag} ${co.name === 'All countries' ? '' : co.name} · ${CATS[r.cat].name} · ${dt.icon} ${dt.label}${r.mine?' <span class="badge">My recipe</span>':''}</div>
+        ${langbar}
         <div class="hero">${esc(r.emoji)}</div>
-        <div class="meta"><span>🕒 Prep: ${r.prep} min</span>|<span>Cook: ${r.cook} min</span></div>
-        <h3>Ingredients:</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
-        <h3>Steps:</h3><ol>${r.steps.map((s,i)=>`<li class="${done.includes(i)?'done':''}" onclick="toggleStep(${i})">${esc(s)}</li>`).join('')}</ol>
-        <div style="font-size:14px;color:var(--muted)">Tap a step to tick it off.</div>
+        <div class="meta"><span>🕒 ${w.prep}: ${r.prep} ${w.min}</span>|<span>${w.cook}: ${r.cook} ${w.min}</span></div>
+        ${r.serves?`<div class="meta" style="margin-top:0">🍽 ${w.serves(r.serves)}</div>`:''}
+        <h3>${w.ing}:</h3><ul>${v.i.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+        <h3>${w.steps}:</h3><ol>${v.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
         <button class="save ${isFav(r.id)?'saved':''}" onclick="toggleFav(${r.id})">${isFav(r.id)?'🔖 Saved ✓':'🔖 Save Recipe'}</button>
       </main>`;
   },
   favs() {
     const items = allRecipes().filter(r=>isFav(r.id));
-    return `<header><span class="title">Favorites</span></header>
+    return `<header><span class="title">Favourites</span></header>
       <main>${items.length ? items.map(recipeCard).join('') :
-        '<div class="empty">🤍<br>No saved recipes yet.<br>Open a recipe and tap “Save Recipe”.</div>'}</main>`;
+        '<div class="empty">🤍<br>No favourite recipes yet.<br>Open a recipe and tap “Save Recipe”.</div>'}</main>`;
   },
   catalogue() {
     return `<header><span class="title">My Catalogue</span></header>
       <main>
         <button class="save primary" style="margin:0 0 14px" onclick="go('add')">➕ Add your own recipe</button>
         ${state.mine.length ? state.mine.map(r=>`<div class="mine-wrap"><div class="mine">${recipeCard(r)}
-            <button class="danger" onclick="delMine(${r.id})" aria-label="Delete ${esc(r.name)}">🗑</button></div></div>`).join('')
+            <button class="danger" onclick="delMine(${r.id})" aria-label="Delete ${esc(r.en.n)}">🗑</button></div></div>`).join('')
           : '<div class="empty">📖<br>Your catalogue is empty.<br>Add a recipe and Time2Cook will sort it into Long, Quick or No Cooking for you.</div>'}
       </main>`;
   },
@@ -272,12 +518,17 @@ const views = {
             <select id="f-emoji">${['🍲','🍛','🍝','🥗','🥪','🍳','🍚','🥘','🍰','🥣','🍕','🌮'].map(e=>`<option>${e}</option>`).join('')}</select></div>
         </div>
         <div class="two">
+          <div><label for="f-diet">Diet</label>
+            <select id="f-diet">${Object.entries(DIETS).filter(([k])=>k!=='all').map(([k,d])=>`<option value="${k}">${d.icon} ${d.label}</option>`).join('')}</select></div>
+          <div><label for="f-serves">Serves *</label><input id="f-serves" type="number" min="1" max="50" required value="2"></div>
+        </div>
+        <div class="two">
           <div><label for="f-prep">Prep (min) *</label><input id="f-prep" type="number" min="0" max="600" required value="10" oninput="previewCat()"></div>
           <div><label for="f-cook">Cook (min) *</label><input id="f-cook" type="number" min="0" max="600" required value="15" oninput="previewCat()"></div>
         </div>
         <div class="help" id="f-cat-preview"></div>
-        <label for="f-ing">Ingredients * <span class="help">(one per line)</span></label>
-        <textarea id="f-ing" required placeholder="Rice&#10;Vegetables&#10;Spices"></textarea>
+        <label for="f-ing">Ingredients with amounts * <span class="help">(one per line)</span></label>
+        <textarea id="f-ing" required placeholder="200 g rice&#10;2 tbsp soy sauce&#10;1 carrot, diced"></textarea>
         <label for="f-steps">Steps * <span class="help">(one per line)</span></label>
         <textarea id="f-steps" required placeholder="Cook the rice.&#10;Add vegetables.&#10;Serve."></textarea>
         <div class="err" id="f-err" role="alert"></div>
@@ -290,8 +541,10 @@ const views = {
         <div class="row"><span>🌙 Dark mode</span><div class="toggle ${state.dark?'on':''}" onclick="setDark()" role="switch" aria-checked="${state.dark}"></div></div>
         <div class="row"><span>🔠 Text size</span>
           <span class="seg">${[[16,'S'],[18,'M'],[21,'L']].map(([v,l])=>`<button class="${state.size===v?'on':''}" onclick="setSize(${v})">${l}</button>`).join('')}</span></div>
-        <div class="row"><span>🗑 Saved recipes (${state.favs.length})</span><button class="danger" onclick="clearFavs()">Clear</button></div>
-        <div class="row"><span>ℹ️ Time2Cook v0.2 prototype</span></div>
+        <div class="row"><span>🌐 Recipe language</span>
+          <span class="seg"><button class="${state.lang==='local'?'on':''}" onclick="setLang('local')">Local</button><button class="${state.lang==='en'?'on':''}" onclick="setLang('en')">English</button></span></div>
+        <div class="row"><span>🗑 Favourite recipes (${state.favs.length})</span><button class="danger" onclick="clearFavs()">Clear</button></div>
+        <div class="row"><span>ℹ️ Time2Cook v0.3 prototype</span></div>
       </main>`;
   }
 };
@@ -307,8 +560,9 @@ function saveMine(e) {
   const name = $('f-name').value.trim(), prep = +$('f-prep').value, cook = +$('f-cook').value;
   const ing = lines('f-ing'), steps = lines('f-steps');
   if (!name || !ing.length || !steps.length) { $('f-err').textContent = 'Please fill in name, ingredients and steps.'; return; }
-  const r = { id: Date.now(), mine:true, country:$('f-country').value, cat:autoCat(prep,cook), name,
-              emoji:$('f-emoji').value, prep, cook, total:prep+cook, ing, steps };
+  const r = { id: Date.now(), mine:true, country:$('f-country').value, cat:autoCat(prep,cook), diet:$('f-diet').value,
+              emoji:$('f-emoji').value, prep, cook, total:prep+cook, serves:+$('f-serves').value || 2,
+              en:{ n:name, i:ing, s:steps }, lo:null };
   state.mine.push(r); persist();
   state.stack = [{ view:'catalogue' }];
   render();
@@ -316,23 +570,26 @@ function saveMine(e) {
 }
 function delMine(id) {
   const r = byId(id);
-  if (!confirm(`Delete "${r.name}" from your catalogue?`)) return;
+  if (!confirm(`Delete "${r.en.n}" from your catalogue?`)) return;
   state.mine = state.mine.filter(x=>x.id!==id); state.favs = state.favs.filter(x=>x!==id);
   persist(); render(); toast('Recipe deleted');
 }
 
 function toggleSearch(){ state.searchOpen=!state.searchOpen; if(!state.searchOpen) state.query=''; render(); const q=$('q'); if(q) q.focus(); }
 function onSearch(v){ state.query=v; const pos=v.length; render(); const q=$('q'); q.focus(); q.setSelectionRange(pos,pos); }
-function toggleStep(i){ const d=cur().done; d.includes(i)? d.splice(d.indexOf(i),1) : d.push(i); render(); }
 function setDark(){ state.dark=!state.dark; persist(); render(); }
 function setSize(v){ state.size=v; persist(); render(); }
-function clearFavs(){ state.favs=[]; persist(); toast('Favorites cleared'); render(); }
+function clearFavs(){
+  if (!state.favs.length) { toast('No favourites to clear'); return; }
+  if (!confirm('Remove all favourite recipes?')) return;
+  state.favs=[]; persist(); toast('Favourites cleared'); render();
+}
 
 function render() {
   document.body.classList.toggle('dark', state.dark);
   document.documentElement.style.setProperty('--fs', state.size+'px');
   $('screen').innerHTML = views[cur().view]();
-  $('nav').innerHTML = [['home','🏠','Home'],['favs','🤍','Favorites'],['catalogue','📖','Catalogue'],['settings','⚙️','Settings']]
+  $('nav').innerHTML = [['home','🏠','Home'],['favs','🤍','Favourites'],['catalogue','📖','Catalogue'],['settings','⚙️','Settings']]
     .map(([k,i,l])=>`<button class="${state.tab===k?'active':''}" onclick="tab('${k}')"><span class="i">${i}</span>${l}</button>`).join('');
   if (cur().view === 'add') previewCat();
   const m = document.querySelector('main'); if (m) m.scrollTop = 0;
