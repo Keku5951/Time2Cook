@@ -57,6 +57,21 @@
   .langbar { display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 0; }
   .empty { text-align:center; color:var(--muted); margin-top:40px; }
   .empty .chip { display:inline-block; margin-top:12px; flex:none; }
+  .allergy { margin:0 0 14px; }
+  .allergy-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 12px; border:2px solid var(--line);
+                 border-radius:14px; background:var(--card); color:var(--ink); font-family:inherit; font-size:calc(var(--fs) - 2px); cursor:pointer; margin-bottom:8px; }
+  .allergy.active .allergy-btn { border-color:#c0392b; }
+  .allergy .chips { margin:0 0 6px; }
+  .allergy .chip.on { background:#c0392b; border-color:#c0392b; }
+  .allergy .help { margin-bottom:4px; }
+  .warn { color:#c0392b; font-size:calc(var(--fs) - 2px); margin-top:2px; }
+  .contains { border:2px solid #d68910; background:#fff8e5; color:#7a4b00; border-radius:12px; padding:8px 12px; margin:4px 0 8px; line-height:1.45; }
+  .contains small { display:block; font-size:13px; opacity:.85; }
+  .contains.hit { border-color:#c0392b; background:#fdecea; color:#a02a1d; }
+  .contains.ok { border-color:#2e7d32; background:#eaf6ea; color:#1f5a22; }
+  .contains .al { white-space:nowrap; }
+  .contains .al.mine { font-weight:bold; text-decoration:underline; }
+  body.dark .contains { background:#3a2f12; color:#f0c674; } body.dark .contains.hit { background:#4a1f1b; color:#ff9a8f; } body.dark .contains.ok { background:#1d3a1f; color:#9be3a0; }
   .toast { position:absolute; bottom:90px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:8px 16px; border-radius:20px; font-size:16px; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap; }
   .toast.show { opacity:1; }
   .danger { color:#c0392b; border:2px solid #c0392b; background:none; border-radius:12px; padding:6px 12px; font-family:inherit; font-size:16px; cursor:pointer; }
@@ -372,6 +387,31 @@ const BUILTIN = [
 const autoCat = (prep, cook) => (cook === 0 && prep <= 10) ? 'none' : (prep + cook <= 30 ? 'quick' : 'long');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+// ---- Allergens: found automatically from the English ingredient list (keyword rules) ----
+// Covers 7 common allergens only. It cannot know about cross-contamination or about different products.
+const ALLERGENS = {
+  gluten:    { icon:'🌾', label:'Gluten' },
+  dairy:     { icon:'🥛', label:'Dairy (lactose)' },
+  egg:       { icon:'🥚', label:'Egg' },
+  nuts:      { icon:'🥜', label:'Nuts' },
+  fish:      { icon:'🐟', label:'Fish' },
+  shellfish: { icon:'🦐', label:'Shellfish' },
+  soy:       { icon:'🫘', label:'Soy' },
+};
+const ALLERGEN_RULES = {
+  gluten:    /flour|bread|pasta|noodle|crispbread|ciabatta|baguette|lasagna|breadcrumb|soy sauce|yakisoba sauce|müsli|muesli|\brye\b|wheat|fish cake|couscous|cracker/,
+  dairy:     /milk|butter|cream|yogurt|yoghurt|cheese|mozzarella|ricotta|parmesan|\bfeta\b|ghee|filmj|manchego|pesto|lassi/,
+  egg:       /\beggs?\b|mayonnaise/,
+  nuts:      /peanut|almond|walnut|cashew|hazelnut|pistachio|pine nut|pesto|\bnuts?\b/,
+  fish:      /fish|tuna|salmon|gravlax|anchov|seafood|\bdashi\b/,
+  shellfish: /shrimp|prawn|crab|lobster|mussel|clam|oyster|scallop|seafood|shellfish/,
+  soy:       /soy|tofu|edamame|miso|tempeh|yakisoba sauce/,
+};
+function allergensOf(r) {
+  const t = r.en.i.join(' ; ').toLowerCase().replace(/kombu dashi/g, 'kombu stock');   // kombu dashi has no fish
+  return Object.keys(ALLERGEN_RULES).filter(k => ALLERGEN_RULES[k].test(t));
+}
+
 // ---- state (persisted in browser) ----
 const store = JSON.parse(localStorage.getItem('t2c') || '{}');
 // Older saved recipes used a flat shape; convert them
@@ -383,11 +423,14 @@ const state = {
   country: COUNTRIES[store.country] ? store.country : 'all',
   diet: DIETS[store.diet] ? store.diet : 'all',
   lang: store.lang === 'en' ? 'en' : 'local',       // recipe language: 'local' (country's own language) or 'en'
+  allergies: (Array.isArray(store.allergies) ? store.allergies : []).filter(a => ALLERGENS[a]),   // allergens to avoid
+  allergyOpen: false,
   mine: (store.mine || []).map(migrate),            // user-added recipes (Catalogue)
   tab: 'home', stack: [{ view:'home' }], query:'', searchOpen:false,
 };
 const persist = () => localStorage.setItem('t2c', JSON.stringify({
-  favs:state.favs, dark:state.dark, size:state.size, country:state.country, diet:state.diet, lang:state.lang, mine:state.mine }));
+  favs:state.favs, dark:state.dark, size:state.size, country:state.country, diet:state.diet, lang:state.lang,
+  allergies:state.allergies, mine:state.mine }));
 const $ = id => document.getElementById(id);
 const cur = () => state.stack[state.stack.length-1];
 const allRecipes = () => [...BUILTIN, ...state.mine];
@@ -395,7 +438,10 @@ const byId = id => allRecipes().find(r => r.id === id);
 const isFav = id => state.favs.includes(id);
 const inCountry = r => state.country === 'all' || r.country === state.country;
 const dietOK = r => state.diet === 'all' || (state.diet === 'veg' ? r.diet !== 'nonveg' : r.diet === state.diet);
-const matches = r => inCountry(r) && dietOK(r);
+const matches = r => inCountry(r) && dietOK(r) && allergyOK(r);
+// Recipes that contain an allergen the user avoids are hidden from the lists
+const allergyOK = r => !state.allergies.some(a => allergensOf(r).includes(a));
+const conflicts = r => allergensOf(r).filter(a => state.allergies.includes(a));
 // The text and words to show for a recipe, in the chosen language
 const text = r => (state.lang === 'local' && r.lo) ? r.lo : r.en;
 const words = r => (state.lang === 'local' && r.lo) ? LANGS[COUNTRIES[r.country].lang] : LANGS.en;
@@ -407,7 +453,12 @@ function toast(msg) { const t=$('toast'); t.textContent=msg; t.classList.add('sh
 function setCountry(c) { state.country=c; persist(); render(); }
 function setDiet(d) { state.diet=d; persist(); render(); }
 function setLang(l) { state.lang=l; persist(); render(); }
-function clearFilters() { state.country='all'; state.diet='all'; persist(); render(); }
+function clearFilters() { state.country='all'; state.diet='all'; state.allergies=[]; persist(); render(); }
+function toggleAllergy(a) {
+  state.allergies = state.allergies.includes(a) ? state.allergies.filter(x=>x!==a) : [...state.allergies, a];
+  persist(); render();
+}
+function toggleAllergyPanel() { state.allergyOpen = !state.allergyOpen; render(); }
 function toggleFav(id) {
   if (isFav(id)) { state.favs = state.favs.filter(x=>x!==id); toast('Removed from Favourites'); }
   else { state.favs.push(id); toast('Saved to Favourites ❤'); }
@@ -417,16 +468,31 @@ function toggleFav(id) {
 const recipeCard = r => {
   const v = text(r);
   const alt = (v !== r.en && v.n !== r.en.n) ? esc(r.en.n) + ' · ' : '';   // show the English name under a local name
+  const bad = conflicts(r);                                                // shown in Favourites / Catalogue, which are not filtered
+  const warn = bad.length ? `<div class="warn">⚠️ Contains ${bad.map(a => ALLERGENS[a].icon + ' ' + ALLERGENS[a].label).join(', ')}</div>` : '';
   return `
   <button class="card" onclick="go('recipe',{id:${r.id}})">
     <div class="emoji">${esc(r.emoji)}</div>
     <div><div class="name">${esc(v.n)}</div>
-      <div class="sub">${alt}🕒 ${r.total} min · ${COUNTRIES[r.country]?.flag || ''} ${DIETS[r.diet].icon}${r.mine?'<span class="badge">My recipe</span>':''}</div></div>
+      <div class="sub">${alt}🕒 ${r.total} min · ${COUNTRIES[r.country]?.flag || ''} ${DIETS[r.diet].icon}${r.mine?'<span class="badge">My recipe</span>':''}</div>${warn}</div>
     <div class="chev">›</div>
   </button>`;
 };
 
-// Country dropdown + diet buttons (shared by Home and the recipe lists)
+// Allergy panel: choose allergens to avoid; recipes that contain them are hidden
+const allergyBar = () => {
+  const sel = state.allergies;
+  const summary = sel.length ? 'Avoiding ' + sel.map(a => ALLERGENS[a].icon).join(' ') : 'None selected';
+  return `<div class="allergy ${sel.length ? 'active' : ''}">
+    <button class="allergy-btn" aria-expanded="${state.allergyOpen}" onclick="toggleAllergyPanel()">
+      <span>⚠️ Allergies: ${summary}</span><span>${state.allergyOpen ? '▴' : '▾'}</span></button>
+    ${state.allergyOpen ? `<div class="chips" role="group" aria-label="Allergies">
+      ${Object.entries(ALLERGENS).map(([k,a]) => `<button class="chip ${sel.includes(k)?'on':''}" aria-pressed="${sel.includes(k)}" onclick="toggleAllergy('${k}')">${a.icon} ${a.label}</button>`).join('')}
+    </div><div class="help">Recipes containing these are hidden. Based on the listed ingredients. Always check the labels.</div>` : ''}
+  </div>`;
+};
+
+// Country dropdown + diet buttons + allergy panel (shared by Home and the recipe lists)
 const filters = () => `<div class="country-row">
   <label for="country">📍 Country:</label>
   <select id="country" onchange="setCountry(this.value)">
@@ -434,7 +500,16 @@ const filters = () => `<div class="country-row">
   </select></div>
   <div class="chips" role="group" aria-label="Diet">
     ${Object.entries(DIETS).map(([k,d])=>`<button class="chip ${state.diet===k?'on':''}" aria-pressed="${state.diet===k}" onclick="setDiet('${k}')">${d.icon?d.icon+' ':''}${d.label}</button>`).join('')}
-  </div>`;
+  </div>
+  ${allergyBar()}`;
+
+// "Contains" box on the recipe screen: allergens found in the ingredient list; the ones the user avoids are marked
+const containsBox = r => {
+  const al = allergensOf(r), bad = conflicts(r);
+  if (!al.length) return `<div class="contains ok">✔ No common allergens found in the listed ingredients<small>Always check the labels.</small></div>`;
+  return `<div class="contains ${bad.length ? 'hit' : ''}">⚠️ <b>Contains:</b> ${al.map(a => `<span class="al ${bad.includes(a) ? 'mine' : ''}">${ALLERGENS[a].icon} ${ALLERGENS[a].label}</span>`).join(' · ')}
+    ${bad.length ? '<div><b>Contains an allergen you avoid.</b></div>' : ''}<small>Based on the listed ingredients. Always check the labels.</small></div>`;
+};
 
 const views = {
   home() {
@@ -455,7 +530,7 @@ const views = {
     const items = allRecipes().filter(r=>r.cat===cur().cat && matches(r) &&
                     [r.en.n, r.lo && r.lo.n].some(n => n && n.toLowerCase().includes(q)))
                               .sort((a,b)=>a.total-b.total);
-    const empty = `<div class="empty">No ${c.name.toLowerCase()} recipes match these filters yet.<br>Try another diet or country, or add one in 📖 Catalogue.<br>
+    const empty = `<div class="empty">No ${c.name.toLowerCase()} recipes match these filters yet.<br>Try another diet, country or allergy choice, or add one in 📖 Catalogue.<br>
       <button class="chip" onclick="clearFilters()">Clear filters</button></div>`;
     return `<header><button class="icon-btn" onclick="back()" aria-label="Back">←</button>
       <span class="title">${c.name}</span>
@@ -483,6 +558,7 @@ const views = {
         <div class="hero">${esc(r.emoji)}</div>
         <div class="meta"><span>🕒 ${w.prep}: ${r.prep} ${w.min}</span>|<span>${w.cook}: ${r.cook} ${w.min}</span></div>
         ${r.serves?`<div class="meta" style="margin-top:0">🍽 ${w.serves(r.serves)}</div>`:''}
+        ${containsBox(r)}
         <h3>${w.ing}:</h3><ul>${v.i.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
         <h3>${w.steps}:</h3><ol>${v.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
         <button class="save ${isFav(r.id)?'saved':''}" onclick="toggleFav(${r.id})">${isFav(r.id)?'🔖 Saved ✓':'🔖 Save Recipe'}</button>
@@ -527,7 +603,7 @@ const views = {
           <div><label for="f-cook">Cook (min) *</label><input id="f-cook" type="number" min="0" max="600" required value="15" oninput="previewCat()"></div>
         </div>
         <div class="help" id="f-cat-preview"></div>
-        <label for="f-ing">Ingredients with amounts * <span class="help">(one per line)</span></label>
+        <label for="f-ing">Ingredients with amounts * <span class="help">(one per line; allergens are found from this list)</span></label>
         <textarea id="f-ing" required placeholder="200 g rice&#10;2 tbsp soy sauce&#10;1 carrot, diced"></textarea>
         <label for="f-steps">Steps * <span class="help">(one per line)</span></label>
         <textarea id="f-steps" required placeholder="Cook the rice.&#10;Add vegetables.&#10;Serve."></textarea>
@@ -544,7 +620,7 @@ const views = {
         <div class="row"><span>🌐 Recipe language</span>
           <span class="seg"><button class="${state.lang==='local'?'on':''}" onclick="setLang('local')">Local</button><button class="${state.lang==='en'?'on':''}" onclick="setLang('en')">English</button></span></div>
         <div class="row"><span>🗑 Favourite recipes (${state.favs.length})</span><button class="danger" onclick="clearFavs()">Clear</button></div>
-        <div class="row"><span>ℹ️ Time2Cook v0.3 prototype</span></div>
+        <div class="row"><span>ℹ️ Time2Cook v0.4 prototype</span></div>
       </main>`;
   }
 };
